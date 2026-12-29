@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b4f41" />
+  <title>المنار — البوابة الإسلامية الشاملة</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- الهيدر الرئيسي بأزرار صفحات متعددة -->
+  <header class="topbar">
+    <div class="brand" data-page="home">
+      <div class="logo-icon">✦</div>
+      <div>
+        <h1>المنار</h1>
+        <span>بوابة المعرفة الإسلامية</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-link active" data-page="home">الرئيسية</button>
+      <button class="nav-link" data-page="quran">القرآن</button>
+      <button class="nav-link" data-page="tafsir">التفسير</button>
+      <button class="nav-link" data-page="azkar">الأذكار والسبحة</button>
+      <button class="nav-link" data-page="quiz">المسابقات</button>
+      <button class="nav-link" data-page="library">المكتبة</button>
+      <button class="nav-link" data-page="prayer">مواقيت الصلاة</button>
+      <button class="nav-link" data-page="saved">المفضلة</button>
+      <button class="nav-link" data-page="offline">الأوفلاين</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="install-btn" class="btn-install hidden">تثبيت التطبيق</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================= الصفحة الرئيسية الكاملة ================= -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-text">
+          <h2>منصة المنار الإسلامية المتكاملة</h2>
+          <p>قرآن، تفسير، أذكار، سبحة، مسابقات، مكتبة رقمية، ومواقيت الصلاة — مع دعم كامل للعمل بدون إنترنت.</p>
+          <div class="hero-btns">
+            <button class="btn-gold" data-jump="quran">ابدأ القراءة</button>
+            <button class="btn-outline" data-jump="quiz">المسابقة اليومية</button>
+            <button class="btn-outline" data-jump="offline">إدارة الأوفلاين</button>
+          </div>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi"><span>نقاط المسابقة</span><strong id="kpi-score">0</strong></div>
+          <div class="kpi"><span>التسبيح</span><strong id="kpi-tasbih">0</strong></div>
+          <div class="kpi"><span>المحفوظات</span><strong id="kpi-saved">0</strong></div>
+          <div class="kpi"><span>حالة الأوفلاين</span><strong id="kpi-offline">جاهز</strong></div>
+        </div>
+      </div>
+
+      <!-- شريط وصول سريع -->
+      <div class="quick-grid">
+        <button class="quick-card" data-jump="quran"><strong>المصحف والتلاوة</strong><small>استماع وقراءة</small></button>
+        <button class="quick-card" data-jump="tafsir"><strong>التفسير الميسر</strong><small>شرح الآيات</small></button>
+        <button class="quick-card" data-jump="azkar"><strong>السبحة والأذكار</strong><small>صباح ومساء</small></button>
+        <button class="quick-card" data-jump="quiz"><strong>تحدي الأسئلة</strong><small>نقاط ومؤقت</small></button>
+        <button class="quick-card" data-jump="library"><strong>المكتبة الرقمية</strong><small>كتب ورسائل</small></button>
+        <button class="quick-card" data-jump="prayer"><strong>مواقيت الصلاة</strong><small>جدول يومي</small></button>
+      </div>
+
+      <!-- شبكة الصفحة الرئيسية (3 أعمدة على الكمبيوتر) -->
+      <div class="home-grid">
+        <article class="card">
+          <div class="card-head">
+            <h3>مقتطف من القرآن والتفسير</h3>
+            <button class="link-btn" data-jump="quran">فتح المصحف</button>
+          </div>
+          <p class="quran-sample" id="home-ayah-text"></p>
+          <p class="muted" id="home-ayah-tafsir"></p>
+          <div class="card-foot">
+            <button id="home-save-ayah" class="btn-soft">حفظ في المفضلة</button>
+            <button class="btn-primary" data-jump="tafsir">المزيد من التفسير</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>السبحة السريعة</h3>
+            <button class="link-btn" data-jump="azkar">كل الأذكار</button>
+          </div>
+          <div class="mini-tasbih">
+            <p id="home-tasbih-phrase">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+            <strong id="home-tasbih-count">0</strong>
+            <button id="home-tasbih-btn" class="btn-primary">+ تسبيح</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>نبضة المسابقة اليومية</h3>
+            <button class="link-btn" data-jump="quiz">ابدأ التحدي</button>
+          </div>
+          <p id="home-quiz-preview" class="quiz-preview"></p>
+          <button class="btn-gold full" data-jump="quiz">أجب الآن</button>
+        </article>
+      </div>
+
+      <!-- شريط الكتب والمقالات في الرئيسية -->
+      <div class="section-block">
+        <div class="section-head">
+          <h3>من المكتبة المختارة</h3>
+          <button class="link-btn" data-jump="library">عرض الكل</button>
+        </div>
+        <div id="home-books" class="books-row"></div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة القرآن ================= -->
+    <section id="page-quran" class="page">
+      <div class="card">
+        <div class="card-head">
+          <h2>المصحف الكريم والتلاوة</h2>
+          <select id="surah-select" class="select-input"></select>
+        </div>
+        <div id="quran-ayahs" class="ayahs-list"></div>
+        <div class="audio-wrap">
+          <audio id="quran-audio" controls preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة التفسير ================= -->
+    <section id="page-tafsir" class="page">
+      <div class="card">
+        <div class="card-head">
+          <h2>التفسير والبحث في الآيات</h2>
+          <input id="tafsir-search" type="search" class="search-input" placeholder="ابحث في الآيات أو التفسير..." />
+        </div>
+        <div id="tafsir-results" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة الأذكار والسبحة ================= -->
+    <section id="page-azkar" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>الأذكار اليومية</h2>
+            <div class="pills">
+              <button class="pill active" data-zikr="morning">الصباح</button>
+              <button class="pill" data-zikr="evening">المساء</button>
+            </div>
+          </div>
+          <div id="azkar-list" class="stack"></div>
+        </div>
+
+        <div class="card center">
+          <div class="card-head">
+            <h2>السبحة الإلكترونية</h2>
+            <button id="tasbih-reset" class="link-btn danger">تصفير</button>
+          </div>
+          <p id="tasbih-phrase" class="tasbih-phrase">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+          <button id="tasbih-btn" class="tasbih-circle">
+            <strong id="tasbih-count">0</strong>
+            <small>اضغط للتسبيح</small>
+          </button>
+          <div class="pills wrap">
+            <button class="pill active" data-phrase="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ">سبحان الله</button>
+            <button class="pill" data-phrase="الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ">الحمد لله</button>
+            <button class="pill" data-phrase="اللَّهُ أَكْبَرُ">الله أكبر</button>
+            <button class="pill" data-phrase="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ">استغفار</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة المسابقات ================= -->
+    <section id="page-quiz" class="page">
+      <div class="card narrow">
+        <div class="card-head">
+          <h2>المسابقة الإسلامية</h2>
+          <div class="meta">
+            <span id="quiz-progress">1 / 3</span>
+            <span id="quiz-timer" class="timer">15s</span>
+          </div>
+        </div>
+        <h3 id="quiz-question" class="quiz-q"></h3>
+        <div id="quiz-options" class="stack"></div>
+        <div id="quiz-exp" class="exp hidden"></div>
+        <div class="row-gap">
+          <button id="quiz-fifty" class="btn-soft">50/50</button>
+          <button id="quiz-next" class="btn-primary hidden">السؤال التالي</button>
+          <button id="quiz-restart" class="btn-gold hidden">إعادة المسابقة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة المكتبة ================= -->
+    <section id="page-library" class="page">
+      <div class="card">
+        <div class="card-head">
+          <h2>المكتبة الإسلامية</h2>
+          <div class="pills">
+            <button class="pill active" data-book-cat="all">الكل</button>
+            <button class="pill" data-book-cat="عقيدة">عقيدة</button>
+            <button class="pill" data-book-cat="سيرة">سيرة</button>
+            <button class="pill" data-book-cat="رقائق">رقائق</button>
+          </div>
+        </div>
+        <div id="library-grid" class="books-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة مواقيت الصلاة ================= -->
+    <section id="page-prayer" class="page">
+      <div class="card narrow">
+        <div class="card-head">
+          <h2>مواقيت الصلاة اليومية</h2>
+          <select id="city-select" class="select-input">
+            <option value="cairo">القاهرة</option>
+            <option value="riyadh">الرياض</option>
+            <option value="makkah">مكة المكرمة</option>
+          </select>
+        </div>
+        <div id="prayer-times" class="prayer-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة المفضلة ================= -->
+    <section id="page-saved" class="page">
+      <div class="card">
+        <div class="card-head">
+          <h2>الآيات والمواد المحفوظة</h2>
+          <button id="clear-saved" class="link-btn danger">حذف الكل</button>
+        </div>
+        <div id="saved-list" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- ================= صفحة الأوفلاين ================= -->
+    <section id="page-offline" class="page">
+      <div class="card narrow">
+        <h2>إدارة العمل بدون إنترنت (Offline)</h2>
+        <p class="muted" style="margin:10px 0 16px">
+          يمكنك تحميل حزمة البيانات الأساسية لتعمل المنصة كتطبيق مستقل على هاتفك حتى عند انقطاع الاتصال.
+        </p>
+        <div class="offline-box">
+          <div><strong>حالة Service Worker:</strong> <span id="sw-status">جاري الفحص...</span></div>
+          <div><strong>البيانات المخزنة:</strong> <span id="offline-items">سور + أذكار + مسابقات + مكتبة</span></div>
+        </div>
+        <div class="row-gap" style="margin-top:16px">
+          <button id="cache-pack-btn" class="btn-primary">تحديث وتخزين الحزمة أوفلاين</button>
+          <button id="clear-cache-btn" class="btn-soft">مسح الكاش</button>
+        </div>
+        <p id="offline-msg" class="muted" style="margin-top:10px"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- شريط تنقل سفلي للموبايل -->
+  <nav class="mobile-nav">
+    <button class="nav-link active" data-page="home">الرئيسية</button>
+    <button class="nav-link" data-page="quran">القرآن</button>
+    <button class="nav-link" data-page="azkar">الأذكار</button>
+    <button class="nav-link" data-page="quiz">المسابقة</button>
+    <button class="nav-link" data-page="library">المكتبة</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
